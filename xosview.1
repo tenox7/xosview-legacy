@@ -113,7 +113,7 @@ much of the resource is being put to a particular use.
 
 \fIxosview\fP runs on several platforms (Linux, NetBSD, FreeBSD,
 OpenBSD, DragonflyBSD, some Solaris systems, IRIX 5.3 and 6.5, HPUX,
-AIX 4.x and 5.x, Tru64, OpenServer 6, UnixWare 7, and GNU).
+AIX 4.x and 5.x, Tru64, OpenServer 6, UnixWare 7, SINIX, and GNU).
 Not all of the meters described below are supported on all platforms.
 Some of the meters may appear different depending upon the platform
 \fIxosview\fP is running on.  Note that *BSD is used as an
@@ -137,6 +137,7 @@ FreeBSD, OpenBSD, DragonflyBSD).
    OSR6   : user | system | io-wait | idle
    UW7    : user | system | io-wait | idle
    Tru64  : user | nice | system | io-wait | idle
+   SINIX  : user | system | wait | idle
 
 \fBMemory Usage\fP
    Linux  : used | buffers | slab | map | cache | free
@@ -152,6 +153,7 @@ FreeBSD, OpenBSD, DragonflyBSD).
    OSR6   : used | free
    UW7    : used | free
    GNU    : active | inactive | wired | free
+   SINIX  : used | free
 
 \fBSwap Usage\fP
    Linux  : used | free
@@ -164,6 +166,7 @@ FreeBSD, OpenBSD, DragonflyBSD).
    UW7    : used | free
    GNU    : used | free
    IRIX   : used | free
+   SINIX  : used | free
 
 \fBDisk Usage\fP: Throughput to/from local disk, per second
    Linux  : in | out | idle
@@ -171,6 +174,7 @@ FreeBSD, OpenBSD, DragonflyBSD).
    SunOS5 : in | out | idle
    AIX    : in | out | idle
    IRIX   : read | write | idle
+   SINIX  : xfer | idle
 
 \fBPage Swapping\fP: Pages to/from swap, per second
    Linux  : in | out | idle
@@ -181,6 +185,7 @@ FreeBSD, OpenBSD, DragonflyBSD).
    Tru64  : in | out | idle
    GNU    : in | out | idle
    IRIX   : in | out | idle
+   SINIX  : in | out | idle
 
 \fBNetwork Usage\fP
    Linux  : in | out | idle
@@ -188,6 +193,7 @@ FreeBSD, OpenBSD, DragonflyBSD).
    SunOS5 : in | out | idle
    AIX    : in | out | idle
    IRIX   : in | out | idle
+   SINIX  : in | out | idle
 
 \fBGFX Usage\fP: Framebuffer exchanges, per second
    IRIX   : swapbuffers
@@ -200,6 +206,7 @@ FreeBSD, OpenBSD, DragonflyBSD).
    Linux  : interrupts | free
    *BSD   : interrupts | free
    SunOS5 : interrupts | free
+   SINIX  : interrupts | free
 
 \fBSerial Port Status\fP: "leds" which show the serial port parameters
    Linux  : LSR and MSR
@@ -523,9 +530,9 @@ Display the current CPU speed in the load meter.
 
 xosview*cpu: (True or False)
 .RS
-If True then xosview will display a cpu meter. On Linux, *BSD, Solaris and
-IRIX SMP machines, the resource cpuFormat defines how meters are created for
-multiple CPUs.
+If True then xosview will display a cpu meter. On Linux, *BSD, Solaris,
+SINIX and IRIX SMP machines, the resource cpuFormat defines how meters are
+created for multiple CPUs.
 .RE
 
 .\"  cpuUserColor, cpuNiceColor, cpuSystemColor, cpuInterruptColor, cpuFreeColor

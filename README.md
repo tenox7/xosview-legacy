@@ -25,9 +25,9 @@ $ make hpux9
 
 The targets are `linux`, `gnu`, `freebsd`, `netbsd`, `openbsd`,
 `dragonflybsd`, `sunos5`, `aix4`, `aix5`, `hpux9`, `hpux10`, `hpux11`,
-`irix5`, `irix65`, `osf1`, `osr6` and `unixware`.  Compilers, flags,
-libraries and per-platform quirks all live in the Makefile; anything
-there can be overridden on the command line:
+`irix5`, `irix65`, `osf1`, `osr6`, `unixware` and `sinix`.  Compilers,
+flags, libraries and per-platform quirks all live in the Makefile;
+anything there can be overridden on the command line:
 
 ```
 $ make linux CC=clang
@@ -197,6 +197,12 @@ chmod 2755 /usr/local/bin/xosview
 ```
 
 Without it the load meter disables itself and the rest still runs.
+
+## SINIX / Reliant UNIX
+
+Meters: load, cpu, mem, swap, page, disk, net and irqrate, all from
+`statis(2)` and `swapctl(2)`, none needing privileges.  Built with gcc;
+tested on Reliant UNIX 5.45.
 
 ## Linux
 

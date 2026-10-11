@@ -71,6 +71,11 @@ UNIXWARE_OBJS = unixware/MeterMaker.o unixware/cpumeter.o \
 	unixware/loadmeter.o unixware/memmeter.o unixware/swapmeter.o \
 	unixware/unixwarestats.o
 
+SINIX_OBJS = sinix/MeterMaker.o sinix/compat.o sinix/cpumeter.o \
+	sinix/diskmeter.o sinix/intratemeter.o sinix/loadmeter.o \
+	sinix/memmeter.o sinix/netmeter.o sinix/pagemeter.o \
+	sinix/sinixstats.o sinix/swapmeter.o
+
 GNU_OBJS = gnu/MeterMaker.o gnu/get_def_pager.o gnu/loadmeter.o \
 	gnu/memmeter.o gnu/pagemeter.o gnu/swapmeter.o
 
@@ -88,6 +93,7 @@ all:
 	  SunOS)     case "$$r" in 5.*) t=sunos5;; *) echo "SunOS $$r is not supported"; exit 1;; esac;; \
 	  IRIX|IRIX64) case "$$r" in 5.*) t=irix5;; *) t=irix65;; esac;; \
 	  UnixWare|UNIX_SV) t=unixware;; \
+	  SINIX-*|ReliantUNIX-*) t=sinix;; \
 	  SCO_SV)    case "$$v" in 6.*) t=osr6;; *) echo "OpenServer $$v is not supported"; exit 1;; esac;; \
 	  AIX)       if [ -f /usr/lib/libperfstat.a ]; then t=aix5; else t=aix4; fi;; \
 	  HP-UX)     case "$$r" in \
@@ -256,6 +262,13 @@ unixware::
 	  LIBS="-lX11 -lmas -lelf -lsocket -lnsl -lm" \
 	  PLAT_OBJS="$(UNIXWARE_OBJS)" $(TARGET)
 
+# SINIX ships no xpm.h and its cc wants a licence, so this one is gcc.
+# libc snprintf writes its NUL past the buffer; sinix/compat.h replaces it.
+sinix::
+	$(MAKE) CC=gcc CFLAGS="$(CFLAGS) -Isinix -DNO_XPM -include sinix/compat.h" \
+	  LIBS="-lX11 -lext -lsocket -lnsl" \
+	  PLAT_OBJS="$(SINIX_OBJS)" $(TARGET)
+
 clean:
 	rm -f $(TARGET) *.o */*.o */*/*.o defaultstring.c
 
@@ -274,9 +287,10 @@ install: $(TARGET)
 	cp xosview.png $(DESTDIR)$(ICONDIR)/32x32/apps/xosview.png
 
 # The vendor makes ignore .PHONY, and linux, gnu, sunos5, irix65, osf1, osr6,
-# unixware and dist each name a directory as well as a target, which then
-# always looks up to date.  A double colon rule with no prerequisites is the
-# one form POSIX says always runs.
+# unixware, sinix and dist each name a directory as well as a target, which
+# then always looks up to date.  A double colon rule with no prerequisites is
+# the one form POSIX says always runs.
 .PHONY: all clean dist install linux gnu freebsd netbsd openbsd dragonflybsd \
-	sunos5 aix4 aix5 hpux9 hpux10 hpux11 irix5 irix65 osf1 osr6 unixware
+	sunos5 aix4 aix5 hpux9 hpux10 hpux11 irix5 irix65 osf1 osr6 unixware \
+	sinix
 
