@@ -76,6 +76,10 @@ SINIX_OBJS = sinix/MeterMaker.o sinix/compat.o sinix/cpumeter.o \
 	sinix/memmeter.o sinix/netmeter.o sinix/pagemeter.o \
 	sinix/sinixstats.o sinix/swapmeter.o
 
+DELLUNIX_OBJS = dellunix/MeterMaker.o dellunix/compat.o dellunix/cpumeter.o \
+	dellunix/dellstats.o dellunix/loadmeter.o dellunix/memmeter.o \
+	dellunix/pagemeter.o dellunix/swapmeter.o
+
 GNU_OBJS = gnu/MeterMaker.o gnu/get_def_pager.o gnu/loadmeter.o \
 	gnu/memmeter.o gnu/pagemeter.o gnu/swapmeter.o
 
@@ -269,6 +273,22 @@ sinix::
 	  LIBS="-lX11 -lext -lsocket -lnsl" \
 	  PLAT_OBJS="$(SINIX_OBJS)" $(TARGET)
 
+# Dell UNIX System V Release 4.0 Issue 2.2.  Its uname -s prints the node
+# name, so name the target: make dellunix.  The X11R5 headers and libraries
+# are in /usr/X5 (/usr/lib/libX11.so is X11R4).  Its libXpm is older than
+# the XpmAttributes this uses.  nlist(3) is in libelf.  gcc 2.1 crashes on
+# -include, so the routines dellunix/compat.c supplies are renamed on the
+# command line.
+DELLUNIX_COMPAT = -Dsnprintf=dell_snprintf -Dvsnprintf=dell_vsnprintf \
+	-Dstrcasecmp=dell_strcasecmp -Dstrncasecmp=dell_strncasecmp \
+	-Dusleep=dell_usleep
+
+dellunix::
+	$(MAKE) CC=gcc CFLAGS="$(CFLAGS) -Idellunix -DNO_XPM -I/usr/X5/include \
+	  $(DELLUNIX_COMPAT)" LDFLAGS="-L/usr/X5/lib" \
+	  LIBS="-lX11 -lelf -lsocket -lnsl -lm" \
+	  PLAT_OBJS="$(DELLUNIX_OBJS)" $(TARGET)
+
 clean:
 	rm -f $(TARGET) *.o */*.o */*/*.o defaultstring.c
 
@@ -287,10 +307,10 @@ install: $(TARGET)
 	cp xosview.png $(DESTDIR)$(ICONDIR)/32x32/apps/xosview.png
 
 # The vendor makes ignore .PHONY, and linux, gnu, sunos5, irix65, osf1, osr6,
-# unixware, sinix and dist each name a directory as well as a target, which
-# then always looks up to date.  A double colon rule with no prerequisites is
+# unixware, sinix, dellunix and dist each name a directory as well as a
+# target, which then always looks up to date.  A double colon rule with no prerequisites is
 # the one form POSIX says always runs.
 .PHONY: all clean dist install linux gnu freebsd netbsd openbsd dragonflybsd \
 	sunos5 aix4 aix5 hpux9 hpux10 hpux11 irix5 irix65 osf1 osr6 unixware \
-	sinix
+	sinix dellunix
 
