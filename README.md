@@ -131,6 +131,8 @@ On 9.x the swap meter is the one figure that moved: that release has no
 `pss_nblksenabled` and keeps block device and file system pool sizes in a
 union instead, which `-DNO_PSS_NBLKSENABLED` selects.
 
+![xosview in the HP VUE front panel](xosview-vue.png)
+
 On 9.x xosview fits in a slot of the HP VUE front panel.  Add a client
 control to ~/.vue/vuewmrc and list it in a BOX, in place of another
 control:
