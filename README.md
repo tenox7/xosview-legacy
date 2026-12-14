@@ -131,6 +131,33 @@ On 9.x the swap meter is the one figure that moved: that release has no
 `pss_nblksenabled` and keeps block device and file system pool sizes in a
 union instead, which `-DNO_PSS_NBLKSENABLED` selects.
 
+On 9.x xosview fits in a slot of the HP VUE front panel.  Add a client
+control to ~/.vue/vuewmrc and list it in a BOX, in place of another
+control:
+
+```
+CONTROL Osview
+{
+  TYPE             client
+  CLIENT_NAME      vueosview
+  PUSH_ACTION      f.exec "/usr/local/bin/xosview -name vueosview"
+  PUSH_RECALL      true
+}
+```
+
+The slot is small, so turn off the labels and keep 3 bars in
+~/.Xdefaults.  A plain `xosview` from a shell keeps all of them:
+
+```
+vueosview*labels:      False
+vueosview*captions:    False
+vueosview*usedlabels:  False
+vueosview*swap:        False
+vueosview*page:        False
+```
+
+Then restart the workspace manager.
+
 ## Tru64 UNIX
 
 Meters: load, cpu, mem, swap, page, disk, net and irqrate.  Covers Tru64
